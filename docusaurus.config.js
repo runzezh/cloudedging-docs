@@ -23,8 +23,8 @@ const config = {
   // before deploying. url + baseUrl must match exactly where GitHub Pages
   // will actually serve this from (https://<org>.github.io/<repo>/), or
   // pages will 404 / assets won't load correctly.
-  url: 'https://runzezh.github.io',
-  baseUrl: '/cloudedging-docs/',
+  url: 'https://docs.cloudedging.biz',
+  baseUrl: '/',
   organizationName: 'runzezh',
   projectName: 'cloudedging-docs',
   trailingSlash: false,
