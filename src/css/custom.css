@@ -1,30 +1,121 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
-
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
-  --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #006681;
+  --ifm-color-primary-dark: #005b76;
+  --ifm-color-primary-darker: #00516e;
+  --ifm-color-primary-darkest: #00405a;
+  --ifm-color-primary-light: #007c99;
+  --ifm-color-primary-lighter: #0085a3;
+  --ifm-color-primary-lightest: #0089ba;
+  --ifm-line-height-base: 1.72;
+  --ifm-heading-letter-spacing: -.035em;
+  --ifm-navbar-height: 4.5rem;
+  --ifm-navbar-shadow: 0 1px 0 #77758830;
+}
+[data-theme='dark'] {
+  --ifm-color-primary: #64e8f9;
+  --ifm-color-primary-dark: #3dd6f0;
+  --ifm-color-primary-darker: #1dc6de;
+  --ifm-color-primary-darkest: #0eb1d5;
+  --ifm-color-primary-light: #86effc;
+  --ifm-color-primary-lighter: #a9f3fd;
+  --ifm-color-primary-lightest: #ccf9ff;
+  --ifm-background-color: #080e15;
+  --ifm-navbar-background-color: #0d1a25;
+  --ifm-font-color-base: #dfeef7;
+}
+.navbar__logo {height: auto; width: min(43vw, 165px)}
+.navbar__logo img {width: 100%; height: auto; border-radius: 4px; vertical-align: middle}
+.menu__link {padding: .8rem 1rem; border-radius: .7rem}
+.markdown h1 {font-size: clamp(2.1rem,4vw,3.1rem); line-height: 1.12}
+.markdown h2 {font-size: 1.6rem}
+.markdown h1, .markdown h2 {letter-spacing: -.035em}
+.markdown a {text-decoration: underline; text-underline-offset: .18em}
+.markdown td {vertical-align: top}
+.footer--dark {--ifm-footer-background-color: #0b1824}
+@media (min-width: 997px) {
+  .markdown {padding: 1rem 1.25rem}
+  .markdown h1 + p {font-size: 1.13rem}
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --ifm-font-family-base: Manrope, system-ui, sans-serif;
+  --ifm-font-weight-base: 500;
+  --ifm-heading-font-weight: 800;
+  --ifm-menu-color: #3a5163;
+  --ifm-menu-color-background-active: #e2f5fc;
+  --guide-surface: linear-gradient(130deg, #f1fbff, #f9fbff);
+  --guide-border: #c6dee8;
+  --guide-body: #3a5163;
+  --guide-title: #112738;
+}
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-background-surface-color: #0d1a25;
+  --ifm-menu-color: #bdd0df;
+  --ifm-menu-color-background-active: #103142;
+  --ifm-toc-border-color: #213545;
+  --ifm-table-border-color: #2f4252;
+  --ifm-heading-color: #f4fbff;
+  --guide-surface: linear-gradient(125deg, #102837, #0c1926);
+  --guide-border: #224151;
+  --guide-body: #bed2df;
+  --guide-title: #f4fbff;
+}
+.navbar__items--right .account-link {
+  color: #051928;
+  border-radius: 30px;
+  margin-inline: .6rem;
+  padding: .42rem 1.25rem;
+  background: linear-gradient(155deg,#b1fafa,#4bdaff);
+  font-weight: 800;
+  border: 1px solid #127f9750;
+}
+.navbar__items--right .account-link:hover {text-decoration: underline}
+.markdown header + p {font-size: 1.1rem; color:var(--guide-body)}
+.markdown .guide-grid {
+  margin: 2rem 0 2.5rem;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1rem;
+}
+.markdown .guide-grid a {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:.45rem;
+  padding:clamp(1.2rem,2vw,1.75rem);
+  background:var(--guide-surface);
+  border:1px solid var(--guide-border);
+  border-radius:1.2rem;
+  text-decoration:none;
+}
+.guide-grid a::after {content:'→';position:absolute;right:1.5rem;top:1rem;font-size:1.6rem}
+.guide-grid a:hover,.guide-grid a:focus-visible {border-color:var(--ifm-color-primary)}
+.guide-grid svg {
+  width:1.9rem;
+  height:1.9rem;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  margin-bottom:.6rem;
+}
+.guide-grid strong {font-size:1.18rem;letter-spacing:-.025em;color:var(--guide-title);line-height:1.3}
+.guide-grid span {color:var(--guide-body);font-size:.98rem;line-height:1.6}
+.markdown h1 {letter-spacing:-.045em}
+.markdown table {font-size:.95rem}
+.markdown a:focus-visible {outline:3px solid var(--ifm-color-primary);outline-offset:3px}
+@media (max-width: 640px) {
+  .markdown .guide-grid {grid-template-columns:1fr;gap:.75rem;margin-top:1.25rem}
+  .markdown .guide-grid a {padding:1rem 1.1rem}
+  .guide-grid a::after {top:.55rem;right:1.1rem}
+  .guide-grid svg {width:1.5rem;height:1.5rem;margin-bottom:.25rem}
+  .markdown header + p {font-size:1rem}
+  .markdown h1 {font-size:2rem}
 }

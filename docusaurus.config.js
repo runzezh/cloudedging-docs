@@ -11,24 +11,26 @@ import {themes as prismThemes} from 'prism-react-renderer';
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'CloudEdging Docs',
-  tagline: 'Edge infrastructure optimization on Cloudflare',
-  favicon: 'img/favicon.ico',
+  tagline: 'Cloudflare configuration, deployment and plan reviews',
+  favicon: 'img/favicon-32.png',
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', href: '/img/apple-touch-icon.png'}},
+    {tagName: 'link', attributes: {rel: 'icon', sizes: '16x16', href: '/img/favicon-16.png'}},
+  ],
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
   },
 
-  // PLACEHOLDER -- update these 4 values to match your real GitHub org/repo
-  // before deploying. url + baseUrl must match exactly where GitHub Pages
-  // will actually serve this from (https://<org>.github.io/<repo>/), or
-  // pages will 404 / assets won't load correctly.
   url: 'https://docs.cloudedging.biz',
   baseUrl: '/',
   organizationName: 'runzezh',
   projectName: 'cloudedging-docs',
   trailingSlash: false,
 
+  markdown: {hooks: {onBrokenMarkdownLinks: 'throw'}},
+  onBrokenAnchors: 'throw',
   onBrokenLinks: 'throw',
 
   // Even if you don't use internationalization, you can use this field to set
@@ -47,10 +49,7 @@ const config = {
         docs: {
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          editUrl:
-            'https://github.com/runzezh/cloudedging-docs/tree/main/',
+          breadcrumbs: false,
         },
         blog: false,
         theme: {
@@ -63,27 +62,32 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
-      // Replace with your project's social card
-      image: 'img/docusaurus-social-card.jpg',
       colorMode: {
+        defaultMode: 'dark',
         respectPrefersColorScheme: true,
       },
       navbar: {
-        title: 'CloudEdging',
         logo: {
           alt: 'CloudEdging Logo',
-          src: 'img/logo.svg',
+          src: 'img/logo-nav.png',
         },
         items: [
           {
             type: 'docSidebar',
-            sidebarId: 'tutorialSidebar',
+            sidebarId: 'guideSidebar',
             position: 'left',
             label: 'Docs',
           },
           {
-            href: 'https://github.com/runzezh/Cloudedging-Core',
-            label: 'GitHub',
+            href: 'https://cloudedging.biz/',
+            label: 'Website',
+            position: 'right',
+          },
+          {href: 'https://cloudedging.biz/#demos', label: 'Demos', position: 'right'},
+          {
+            className: 'account-link',
+            href: 'https://app.cloudedging.biz/login',
+            label: 'Sign in',
             position: 'right',
           },
         ],
@@ -95,38 +99,25 @@ const config = {
             title: 'Docs',
             items: [
               {
-                label: 'Introduction',
+                label: 'Overview',
                 to: '/',
               },
               {
-                label: 'Getting Started',
+                label: 'Connect Cloudflare',
                 to: '/getting-started',
               },
+              {label: 'Sentinel recommendations', to: '/how-sentinel-works'},
+              {label: 'Compare compute', to: '/compare-compute'},
+              {label: 'Deploy Shield.js', to: '/deploy-shield'},
             ],
           },
           {
-            title: 'Community',
+            title: 'CloudEdging',
             items: [
-              {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
-              },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [              {
-                label: 'GitHub',
-                href: 'https://github.com/runzezh/Cloudedging-Core',
-              },
+              {label: 'Products', href: 'https://cloudedging.biz/products'},
+              {label: 'Demos', href: 'https://cloudedging.biz/#demos'},
+              {label: 'Dashboard', href: 'https://app.cloudedging.biz/dashboard'},
+              {label: 'Support', href: 'mailto:org@cloudedging.biz'},
             ],
           },
         ],
